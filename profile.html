@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — SkillSwap</title>
+  <link rel="stylesheet" href="css.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<div id="progressBar"></div>
+<button id="scrollTopBtn">↑</button>
+
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Skill<span>Swap</span></a>
+      <button class="nav-toggle">☰</button>
+      <nav class="nav">
+        <a href="index.html"   class="nav-link">Home</a>
+        <a href="skills.html"  class="nav-link">Explore Skills</a>
+        <a href="profile.html" class="nav-link" data-auth-show style="display:none">My Profile</a>
+      </nav>
+      <div class="header-actions">
+        <div data-auth-show style="display:none;align-items:center;gap:.75rem">
+          <span style="font-size:.85rem;color:rgba(255,255,255,.6)">Hey, <b style="color:#fff" data-auth-name></b></span>
+          <button class="btn btn-outline btn-sm" data-logout>Log Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- NOT LOGGED IN -->
+<div id="notLoggedIn" style="display:none;min-height:100vh;align-items:center;justify-content:center;padding-top:72px;background:var(--blue-900)">
+  <div style="text-align:center;padding:3rem">
+    <div style="font-size:4rem;margin-bottom:1.5rem">🔐</div>
+    <h2 style="color:#fff;margin-bottom:1rem">Please log in first</h2>
+    <p style="color:rgba(255,255,255,.4);margin-bottom:2rem">Log in to view and manage your profile.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="login.html"    class="btn btn-primary btn-lg">Log In</a>
+      <a href="register.html" class="btn btn-outline btn-lg">Create Account</a>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE CONTENT -->
+<div id="profileContent" style="display:none">
+  <div class="profile-hero">
+    <div class="container">
+      <div class="profile-header">
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar" data-auth-initial></div>
+          <div class="online-dot"></div>
+        </div>
+        <div class="profile-info">
+          <h1 data-auth-name></h1>
+          <p class="tagline" id="profileTagline">Welcome to SkillSwap!</p>
+          <div class="profile-tags" id="profileTags"></div>
+        </div>
+        <div class="profile-actions" style="display:flex;gap:.75rem;flex-wrap:wrap;margin-right:auto">
+          <button class="profile-edit-btn" onclick="openEditModal()"><i class="fa-solid fa-pen"></i> Edit Profile</button>
+          <button class="btn btn-primary btn-sm" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> Post Skill</button>
+          <button class="btn btn-outline btn-sm" data-logout>Log Out</button>
+        </div>
+      </div>
+      <div class="profile-stats-bar">
+        <div class="pstat"><span class="num" id="mySkillsCount">0</span><span class="lbl">Skills Posted</span></div>
+        <div class="pstat"><span class="num" id="profileLocation">—</span><span class="lbl">Location</span></div>
+        <div class="pstat"><span class="num" id="profileJoined">—</span><span class="lbl">Joined</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="bioBanner" style="display:none;background:var(--blue-800);border-bottom:1px solid rgba(255,255,255,.06);padding:1.25rem 0">
+    <div class="container">
+      <p id="bioText" style="color:rgba(255,255,255,.6);font-size:.95rem;margin:0;max-width:700px"></p>
+    </div>
+  </div>
+
+  <div class="profile-body">
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem">
+        <h2 style="color:#fff;font-size:1.5rem">🎓 My Posted Skills</h2>
+        <button class="btn btn-primary" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> Post New Skill</button>
+      </div>
+      <div class="skills-grid" id="mySkillsGrid"></div>
+      <div id="myNoSkills" style="display:none">
+        <div class="empty-state">
+          <div class="icon">🌱</div>
+          <h3>No skills posted yet</h3>
+          <p>Post your first skill and start receiving swap requests!</p>
+          <button class="btn btn-primary" style="margin-top:1.25rem" onclick="openAddModal()">Post Your Skill</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD SKILL MODAL -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>➕ Post a Skill</h3>
+      <button class="modal-close" onclick="closeAddModal()">✕</button>
+    </div>
+    <form id="addSkillForm">
+      <div class="form-group"><label>Skill Title *</label><input type="text" name="title" placeholder="e.g. Logo Design with Illustrator" required></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Category *</label>
+          <select name="category" required>
+            <option value="" disabled selected>Choose category</option>
+            <option value="design">🎨 Design</option>
+            <option value="dev">💻 Development</option>
+            <option value="lang">🌍 Languages</option>
+            <option value="music">🎵 Music</option>
+            <option value="business">📈 Business</option>
+            <option value="photo">📷 Photography</option>
+            <option value="other">📦 Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Hours/Week *</label><input type="number" name="hours" placeholder="3" min="1" max="40" required></div>
+      </div>
+      <div class="form-group"><label>Description *</label><textarea name="description" rows="3" placeholder="Describe what you'll teach..." style="resize:vertical" required></textarea></div>
+      <div class="form-group"><label>Location</label><input type="text" name="location" placeholder="Online, Cairo..."></div>
+      <div class="form-group"><label>Want in Return (optional)</label><input type="text" name="wants" placeholder="Python, English, Photography..."></div>
+      <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top:.5rem"><i class="fa-solid fa-plus"></i> Post Skill</button>
+    </form>
+  </div>
+</div>
+
+<!-- EDIT PROFILE MODAL -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>✏️ Edit Profile</h3>
+      <button class="modal-close" onclick="closeEditModal()">✕</button>
+    </div>
+    <form id="editProfileForm">
+      <div class="form-row">
+        <div class="form-group"><label>First Name *</label><input type="text" name="edit_firstname" placeholder="John" required></div>
+        <div class="form-group"><label>Last Name</label><input type="text" name="edit_lastname" placeholder="Doe"></div>
+      </div>
+      <div class="form-group"><label>Bio</label><textarea name="edit_bio" rows="3" placeholder="Tell people a bit about yourself..." style="resize:vertical"></textarea></div>
+      <div class="form-group"><label>Location</label><input type="text" name="edit_location" placeholder="Cairo, Online..."></div>
+      <div class="form-group"><label>Skill You Teach</label><input type="text" name="edit_skillOffer" placeholder="e.g. Graphic Design"></div>
+      <div class="form-group"><label>Skill You Want to Learn</label><input type="text" name="edit_skillWant" placeholder="e.g. Python"></div>
+      <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top:.5rem"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+    </form>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2026 SkillSwap — All rights reserved</p>
+      <p>Made with ❤️ in Egypt</p>
+    </div>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+function refreshProfilePage() {
+  const user = Auth.getUser();
+  if (!user) return;
+  Auth.updateNav();
+  const tagline = document.getElementById('profileTagline');
+  if (tagline) {
+    let t = '';
+    if (user.skillOffer) t += 'Teaches: ' + user.skillOffer;
+    if (user.skillWant)  t += (t ? '  •  ' : '') + 'Wants to learn: ' + user.skillWant;
+    tagline.textContent = t || 'Welcome to SkillSwap!';
+  }
+  const tags = document.getElementById('profileTags');
+  if (tags) {
+    tags.innerHTML = '';
+    if (user.skillOffer) tags.innerHTML += `<span class="profile-tag">🎓 ${user.skillOffer}</span>`;
+    if (user.skillWant)  tags.innerHTML += `<span class="profile-tag">📚 ${user.skillWant}</span>`;
+    if (user.location)   tags.innerHTML += `<span class="profile-tag">📍 ${user.location}</span>`;
+  }
+  const locEl = document.getElementById('profileLocation');
+  if (locEl) locEl.textContent = user.location || '—';
+  const bioBanner = document.getElementById('bioBanner');
+  const bioText   = document.getElementById('bioText');
+  if (bioBanner && bioText) {
+    if (user.bio) { bioBanner.style.display = 'block'; bioText.textContent = user.bio; }
+    else bioBanner.style.display = 'none';
+  }
+  const cnt = document.getElementById('mySkillsCount');
+  if (cnt) cnt.textContent = Skills.getOwn().length;
+  const mySkills = Skills.getOwn();
+  if (!mySkills.length) {
+    document.getElementById('myNoSkills').style.display = 'block';
+    document.getElementById('mySkillsGrid').style.display = 'none';
+  } else {
+    document.getElementById('myNoSkills').style.display = 'none';
+    document.getElementById('mySkillsGrid').style.display = 'grid';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const user = Auth.getUser();
+  if (!user) { document.getElementById('notLoggedIn').style.display = 'flex'; return; }
+  document.getElementById('profileContent').style.display = 'block';
+  document.getElementById('profileJoined').textContent = user.joined || '—';
+  refreshProfilePage();
+});
+
+document.getElementById('addModal').addEventListener('click',  e => { if (e.target===e.currentTarget) closeAddModal(); });
+document.getElementById('editModal').addEventListener('click', e => { if (e.target===e.currentTarget) closeEditModal(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillSwap — Trade Skills, Grow Together</title>
+  <link rel="stylesheet" href="css.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<div id="progressBar"></div>
+<button id="scrollTopBtn">↑</button>
+
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Skill<span>Swap</span></a>
+      <button class="nav-toggle">☰</button>
+      <nav class="nav">
+        <a href="index.html"   class="nav-link">Home</a>
+        <a href="skills.html"  class="nav-link">Explore Skills</a>
+        <a href="profile.html" class="nav-link" data-auth-show style="display:none">My Profile</a>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html"    class="btn btn-outline btn-sm" data-auth-hide>Log In</a>
+        <a href="register.html" class="btn btn-primary btn-sm" data-auth-hide>Get Started</a>
+        <div data-auth-show style="display:none;align-items:center;gap:.75rem">
+          <span style="font-size:.85rem;color:rgba(255,255,255,.6)">Hey, <b style="color:#fff" data-auth-name></b></span>
+          <button class="btn btn-outline btn-sm" data-logout>Log Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-overline">🔁 The #1 Skill Exchange Platform</div>
+        <h1>Teach what you know,<br><span>Learn what you need</span></h1>
+        <p class="hero-text">SkillSwap connects you with people who want to learn your skills in exchange for teaching you theirs. No money — just real knowledge exchange.</p>
+        <div class="hero-btns">
+          <a href="register.html" class="btn btn-primary btn-lg" data-auth-hide>Start Swapping</a>
+          <button class="btn btn-primary btn-lg" onclick="openAddModal()" data-auth-show style="display:none">Add Your Skill</button>
+          <a href="skills.html" class="btn btn-outline btn-lg">Explore Skills</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><span class="num" id="statSkills">0</span><span class="lbl">Skills Posted</span></div>
+          <div class="hero-stat"><span class="num" id="statUsers">0</span><span class="lbl">Members</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-stack">
+          <div class="skill-card-float">
+            <div class="tag tag-violet">Design</div>
+            <h4>UI/UX Design with Figma</h4>
+            <p>Teaching professional interface design from scratch</p>
+            <div style="margin-top:.75rem;font-size:.78rem;color:rgba(255,255,255,.4)">🔁 Wants in return: <span style="color:var(--violet-300)">Python</span></div>
+          </div>
+          <div class="skill-card-float">
+            <div class="tag tag-blue">Dev</div>
+            <h4>Python for Beginners</h4>
+            <p>In exchange for any language or music skill</p>
+            <div style="margin-top:.75rem;font-size:.78rem;color:rgba(255,255,255,.4)">🔁 Wants in return: <span style="color:var(--blue-300)">Languages</span></div>
+          </div>
+          <div class="skill-card-float">
+            <div class="tag tag-pink">Language</div>
+            <h4>English Conversation</h4>
+            <p>In exchange for Excel or Photoshop</p>
+            <div style="margin-top:.75rem;font-size:.78rem;color:rgba(255,255,255,.4)">🔁 Wants in return: <span style="color:#F9A8D4">Design</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="pill">How SkillSwap Works</div>
+      <h2>Three simple steps</h2>
+      <p>Sign up, add your skills, and start swapping. It's that easy.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card fade-up">
+        <div class="step-num">1</div>
+        <h3>Create Your Profile</h3>
+        <p>Sign up and tell us what skills you have and what you want to learn. 100% free.</p>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-num">2</div>
+        <h3>Add Your Skills</h3>
+        <p>Post the skills you can teach with a clear description and your availability.</p>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-num">3</div>
+        <h3>Start Swapping</h3>
+        <p>Request a swap with someone who has what you need and teach each other.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LATEST SKILLS -->
+<section class="section section-mid">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="pill">Latest Skills</div>
+      <h2>From the Community</h2>
+      <p>Real skills posted by real SkillSwap members.</p>
+    </div>
+    <div class="skills-grid fade-up" id="skillsGrid"></div>
+    <div id="noResults" style="display:none">
+      <div class="empty-state">
+        <div class="icon">🌱</div>
+        <h3>No skills yet</h3>
+        <p>Be the first to post a skill!</p>
+        <button class="btn btn-primary" style="margin-top:1.25rem" onclick="openAddModal()">Post Your Skill</button>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:3rem" class="fade-up">
+      <a href="skills.html" class="btn btn-outline btn-lg">Browse All Skills</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2 class="fade-up">Ready to start your journey?</h2>
+    <p class="fade-up">Join thousands of people learning and teaching every day on SkillSwap.</p>
+    <div class="cta-btns fade-up">
+      <a href="register.html" class="btn btn-primary btn-lg" data-auth-hide>Join for Free</a>
+      <button class="btn btn-primary btn-lg" onclick="openAddModal()" data-auth-show style="display:none">Post a Skill</button>
+      <a href="skills.html" class="btn btn-outline btn-lg">Explore Skills</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Skill<span>Swap</span></a>
+        <p>The skill exchange platform. Teach what you know, learn what you need. No money — just knowledge.</p>
+      </div>
+      <div class="footer-col"><h4>Platform</h4><ul><li><a href="skills.html">Explore</a></li><li><a href="register.html">Sign Up</a></li><li><a href="login.html">Log In</a></li></ul></div>
+      <div class="footer-col"><h4>Categories</h4><ul><li><a href="skills.html">Design</a></li><li><a href="skills.html">Development</a></li><li><a href="skills.html">Languages</a></li><li><a href="skills.html">Music</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 SkillSwap — All rights reserved</p>
+      <p>Made with ❤️ in Egypt</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ADD SKILL MODAL -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>➕ Post a Skill</h3>
+      <button class="modal-close" onclick="closeAddModal()">✕</button>
+    </div>
+    <form id="addSkillForm">
+      <div class="form-group"><label>Skill Title *</label><input type="text" name="title" placeholder="e.g. Logo Design with Illustrator" required></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Category *</label>
+          <select name="category" required>
+            <option value="" disabled selected>Choose category</option>
+            <option value="design">🎨 Design</option>
+            <option value="dev">💻 Development</option>
+            <option value="lang">🌍 Languages</option>
+            <option value="music">🎵 Music</option>
+            <option value="business">📈 Business</option>
+            <option value="photo">📷 Photography</option>
+            <option value="other">📦 Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Hours/Week *</label><input type="number" name="hours" placeholder="3" min="1" max="40" required></div>
+      </div>
+      <div class="form-group"><label>Description *</label><textarea name="description" rows="3" placeholder="Describe exactly what you'll teach..." style="resize:vertical" required></textarea></div>
+      <div class="form-group"><label>Location</label><input type="text" name="location" placeholder="Online, Cairo..."></div>
+      <div class="form-group"><label>Want in Return (optional)</label><input type="text" name="wants" placeholder="Python, English, Photography..."></div>
+      <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top:.5rem"><i class="fa-solid fa-plus"></i> Post Skill</button>
+    </form>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const skills = SS.get('ss_skills') || [];
+    const users  = SS.get('ss_users')  || [];
+    const sEl = document.getElementById('statSkills');
+    const uEl = document.getElementById('statUsers');
+    if (sEl) sEl.textContent = skills.length;
+    if (uEl) uEl.textContent = users.length;
+  });
+  document.getElementById('addModal').addEventListener('click', e => { if (e.target===e.currentTarget) closeAddModal(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Skills — SkillSwap</title>
+  <link rel="stylesheet" href="css.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<div id="progressBar"></div>
+<button id="scrollTopBtn">↑</button>
+
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Skill<span>Swap</span></a>
+      <button class="nav-toggle">☰</button>
+      <nav class="nav">
+        <a href="index.html"   class="nav-link">Home</a>
+        <a href="skills.html"  class="nav-link">Explore Skills</a>
+        <a href="profile.html" class="nav-link" data-auth-show style="display:none">My Profile</a>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html"    class="btn btn-outline btn-sm" data-auth-hide>Log In</a>
+        <a href="register.html" class="btn btn-primary btn-sm" data-auth-hide>Get Started</a>
+        <div data-auth-show style="display:none;align-items:center;gap:.75rem">
+          <span style="font-size:.85rem;color:rgba(255,255,255,.6)">Hey, <b style="color:#fff" data-auth-name></b></span>
+          <button class="btn btn-outline btn-sm" data-logout>Log Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section style="padding:9rem 0 4rem;background:linear-gradient(180deg,var(--blue-900) 0%,var(--blue-800) 100%);border-bottom:1px solid rgba(255,255,255,0.06);text-align:center">
+  <div class="container">
+    <div class="pill" style="margin:0 auto 1.5rem">All Skills</div>
+    <h1 style="color:#fff;margin-bottom:1rem">Explore <span style="background:linear-gradient(135deg,var(--violet-300),var(--blue-300));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Skills</span></h1>
+    <p style="color:rgba(255,255,255,.45);font-size:1.1rem;max-width:480px;margin:0 auto 2.5rem">Find the skill you want to learn and start swapping today.</p>
+    <div style="max-width:560px;margin:0 auto;position:relative">
+      <input type="text" id="searchInput" placeholder="Search: Python, Design, English..."
+        style="width:100%;padding:1rem 1.25rem 1rem 3.5rem;font-family:var(--font-body);font-size:.95rem;color:#fff;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);border-radius:var(--radius-full);outline:none;transition:var(--transition)">
+      <i class="fa-solid fa-magnifying-glass" style="position:absolute;left:1.25rem;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.3)"></i>
+    </div>
+    <div style="margin-top:1.5rem">
+      <button class="btn btn-primary" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> Post Your Skill</button>
+    </div>
+  </div>
+</section>
+
+<section class="section section-mid">
+  <div class="container">
+    <div class="skills-filter fade-up">
+      <button class="filter-btn active" data-cat="all">All</button>
+      <button class="filter-btn" data-cat="design">🎨 Design</button>
+      <button class="filter-btn" data-cat="dev">💻 Dev</button>
+      <button class="filter-btn" data-cat="lang">🌍 Languages</button>
+      <button class="filter-btn" data-cat="music">🎵 Music</button>
+      <button class="filter-btn" data-cat="business">📈 Business</button>
+      <button class="filter-btn" data-cat="photo">📷 Photography</button>
+      <button class="filter-btn" data-cat="other">📦 Other</button>
+    </div>
+    <div class="skills-grid fade-up" id="skillsGrid">
+
+      <div class="skill-listing" data-cat="design">
+        <div class="skill-listing-header">
+          <div><span class="tag" style="background:rgba(139,92,246,0.15);color:var(--violet-300);border:1px solid rgba(139,92,246,0.25)">Design</span><h3>UI/UX Design with Figma</h3></div>
+        </div>
+        <p>Learn to design professional interfaces from scratch. Covers components, auto-layout, prototyping and design systems.</p>
+        <div class="skill-meta"><span><i class="fa-regular fa-clock"></i> 4 hrs/week</span><span><i class="fa-solid fa-location-dot"></i> Online</span></div>
+        <div style="margin-top:.75rem;padding:.6rem .85rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;font-size:.8rem;color:rgba(255,255,255,.45)">🔁 Wants in return: <span style="color:var(--violet-300);font-weight:600">Python or any dev skill</span></div>
+        <div class="skill-footer"><span style="font-size:.75rem;color:rgba(255,255,255,.3)">Jan 2026</span><button class="btn btn-primary btn-sm" data-swap>Request Swap</button></div>
+      </div>
+
+      <div class="skill-listing" data-cat="dev">
+        <div class="skill-listing-header">
+          <div><span class="tag" style="background:rgba(59,130,246,0.15);color:var(--blue-300);border:1px solid rgba(59,130,246,0.25)">Development</span><h3>Python for Beginners</h3></div>
+        </div>
+        <p>Complete Python course from zero. Data types, loops, functions, OOP and building real projects step by step.</p>
+        <div class="skill-meta"><span><i class="fa-regular fa-clock"></i> 5 hrs/week</span><span><i class="fa-solid fa-location-dot"></i> Online</span></div>
+        <div style="margin-top:.75rem;padding:.6rem .85rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;font-size:.8rem;color:rgba(255,255,255,.45)">🔁 Wants in return: <span style="color:var(--blue-300);font-weight:600">Any language or design skill</span></div>
+        <div class="skill-footer"><span style="font-size:.75rem;color:rgba(255,255,255,.3)">Jan 2026</span><button class="btn btn-primary btn-sm" data-swap>Request Swap</button></div>
+      </div>
+
+      <div class="skill-listing" data-cat="lang">
+        <div class="skill-listing-header">
+          <div><span class="tag" style="background:rgba(236,72,153,0.15);color:#F9A8D4;border:1px solid rgba(236,72,153,0.25)">Languages</span><h3>English Conversation</h3></div>
+        </div>
+        <p>Daily English conversation sessions with error correction and vocabulary expansion. Beginner to intermediate.</p>
+        <div class="skill-meta"><span><i class="fa-regular fa-clock"></i> 3 hrs/week</span><span><i class="fa-solid fa-location-dot"></i> Online or in-person</span></div>
+        <div style="margin-top:.75rem;padding:.6rem .85rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;font-size:.8rem;color:rgba(255,255,255,.45)">🔁 Wants in return: <span style="color:#F9A8D4;font-weight:600">Excel or Photoshop</span></div>
+        <div class="skill-footer"><span style="font-size:.75rem;color:rgba(255,255,255,.3)">Jan 2026</span><button class="btn btn-primary btn-sm" data-swap>Request Swap</button></div>
+      </div>
+
+      <div class="skill-listing" data-cat="music">
+        <div class="skill-listing-header">
+          <div><span class="tag" style="background:rgba(251,191,36,0.15);color:#FBF3BC;border:1px solid rgba(251,191,36,0.25)">Music</span><h3>Guitar for Beginners</h3></div>
+        </div>
+        <p>Learn guitar from scratch. Music scales, basic chords, strumming patterns and popular songs step by step.</p>
+        <div class="skill-meta"><span><i class="fa-regular fa-clock"></i> 2 hrs/week</span><span><i class="fa-solid fa-location-dot"></i> Cairo (in-person)</span></div>
+        <div style="margin-top:.75rem;padding:.6rem .85rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;font-size:.8rem;color:rgba(255,255,255,.45)">🔁 Wants in return: <span style="color:#FBF3BC;font-weight:600">Any tech skill</span></div>
+        <div class="skill-footer"><span style="font-size:.75rem;color:rgba(255,255,255,.3)">Jan 2026</span><button class="btn btn-primary btn-sm" data-swap>Request Swap</button></div>
+      </div>
+
+      <div class="skill-listing" data-cat="business">
+        <div class="skill-listing-header">
+          <div><span class="tag" style="background:rgba(16,185,129,0.15);color:#6EE7B7;border:1px solid rgba(16,185,129,0.25)">Business</span><h3>Digital Marketing</h3></div>
+        </div>
+        <p>Social media management, Meta Ads and Google Ads from the ground up. Real campaigns with analytics and reporting.</p>
+        <div class="skill-meta"><span><i class="fa-regular fa-clock"></i> 4 hrs/week</span><span><i class="fa-solid fa-location-dot"></i> Online</span></div>
+        <div style="margin-top:.75rem;padding:.6rem .85rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;font-size:.8rem;color:rgba(255,255,255,.45)">🔁 Wants in return: <span style="color:#6EE7B7;font-weight:600">Design or development</span></div>
+        <div class="skill-footer"><span style="font-size:.75rem;color:rgba(255,255,255,.3)">Jan 2026</span><button class="btn btn-primary btn-sm" data-swap>Request Swap</button></div>
+      </div>
+
+      <div class="skill-listing" data-cat="photo">
+        <div class="skill-listing-header">
+          <div><span class="tag" style="background:rgba(244,114,182,0.15);color:#F9A8D4;border:1px solid rgba(244,114,182,0.25)">Photography</span><h3>Photography Basics</h3></div>
+        </div>
+        <p>Camera settings, lighting techniques, composition rules and photo editing with Lightroom. Auto to full manual.</p>
+        <div class="skill-meta"><span><i class="fa-regular fa-clock"></i> 3 hrs/week</span><span><i class="fa-solid fa-location-dot"></i> Online or in-person</span></div>
+        <div style="margin-top:.75rem;padding:.6rem .85rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;font-size:.8rem;color:rgba(255,255,255,.45)">🔁 Wants in return: <span style="color:#F9A8D4;font-weight:600">Any skill</span></div>
+        <div class="skill-footer"><span style="font-size:.75rem;color:rgba(255,255,255,.3)">Jan 2026</span><button class="btn btn-primary btn-sm" data-swap>Request Swap</button></div>
+      </div>
+
+      <div class="skill-listing" data-cat="dev">
+        <div class="skill-listing-header">
+          <div><span class="tag" style="background:rgba(59,130,246,0.15);color:var(--blue-300);border:1px solid rgba(59,130,246,0.25)">Development</span><h3>React & JavaScript</h3></div>
+        </div>
+        <p>Build real web apps with React. Components, Hooks, State management and connecting to REST APIs.</p>
+        <div class="skill-meta"><span><i class="fa-regular fa-clock"></i> 6 hrs/week</span><span><i class="fa-solid fa-location-dot"></i> Online</span></div>
+        <div style="margin-top:.75rem;padding:.6rem .85rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;font-size:.8rem;color:rgba(255,255,255,.45)">🔁 Wants in return: <span style="color:var(--blue-300);font-weight:600">Design or languages</span></div>
+        <div class="skill-footer"><span style="font-size:.75rem;color:rgba(255,255,255,.3)">Feb 2026</span><button class="btn btn-primary btn-sm" data-swap>Request Swap</button></div>
+      </div>
+
+      <div class="skill-listing" data-cat="lang">
+        <div class="skill-listing-header">
+          <div><span class="tag" style="background:rgba(236,72,153,0.15);color:#F9A8D4;border:1px solid rgba(236,72,153,0.25)">Languages</span><h3>French from Scratch</h3></div>
+        </div>
+        <p>Daily French lessons covering grammar, conversation and French culture. From zero to intermediate level.</p>
+        <div class="skill-meta"><span><i class="fa-regular fa-clock"></i> 2 hrs/week</span><span><i class="fa-solid fa-location-dot"></i> Online</span></div>
+        <div style="margin-top:.75rem;padding:.6rem .85rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;font-size:.8rem;color:rgba(255,255,255,.45)">🔁 Wants in return: <span style="color:#F9A8D4;font-weight:600">Photoshop or web dev</span></div>
+        <div class="skill-footer"><span style="font-size:.75rem;color:rgba(255,255,255,.3)">Feb 2026</span><button class="btn btn-primary btn-sm" data-swap>Request Swap</button></div>
+      </div>
+
+      <div class="skill-listing" data-cat="design">
+        <div class="skill-listing-header">
+          <div><span class="tag" style="background:rgba(139,92,246,0.15);color:var(--violet-300);border:1px solid rgba(139,92,246,0.25)">Design</span><h3>Graphic Design Fundamentals</h3></div>
+        </div>
+        <p>Color theory, typography, layout and branding using Adobe Illustrator and Photoshop from day one.</p>
+        <div class="skill-meta"><span><i class="fa-regular fa-clock"></i> 4 hrs/week</span><span><i class="fa-solid fa-location-dot"></i> Online</span></div>
+        <div style="margin-top:.75rem;padding:.6rem .85rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;font-size:.8rem;color:rgba(255,255,255,.45)">🔁 Wants in return: <span style="color:var(--violet-300);font-weight:600">Python or video editing</span></div>
+        <div class="skill-footer"><span style="font-size:.75rem;color:rgba(255,255,255,.3)">Feb 2026</span><button class="btn btn-primary btn-sm" data-swap>Request Swap</button></div>
+      </div>
+
+    </div>
+    <div id="noResults" style="display:none">
+      <div class="empty-state">
+        <div class="icon">🔍</div>
+        <h3>No results found</h3>
+        <p>Try a different search term or be the first to post this skill!</p>
+        <button class="btn btn-primary" style="margin-top:1.25rem" onclick="openAddModal()">Post a Skill</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2 class="fade-up">Have a skill worth sharing?</h2>
+    <p class="fade-up">Post it now and start receiving swap requests.</p>
+    <div class="cta-btns fade-up">
+      <button class="btn btn-primary btn-lg" onclick="openAddModal()">Post Your Skill</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2026 SkillSwap — All rights reserved</p>
+      <p>Made with ❤️ in Egypt</p>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="addModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>➕ Post a Skill</h3>
+      <button class="modal-close" onclick="closeAddModal()">✕</button>
+    </div>
+    <form id="addSkillForm">
+      <div class="form-group"><label>Skill Title *</label><input type="text" name="title" placeholder="e.g. Logo Design with Illustrator" required></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Category *</label>
+          <select name="category" required>
+            <option value="" disabled selected>Choose category</option>
+            <option value="design">🎨 Design</option>
+            <option value="dev">💻 Development</option>
+            <option value="lang">🌍 Languages</option>
+            <option value="music">🎵 Music</option>
+            <option value="business">📈 Business</option>
+            <option value="photo">📷 Photography</option>
+            <option value="other">📦 Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Hours/Week *</label><input type="number" name="hours" placeholder="3" min="1" max="40" required></div>
+      </div>
+      <div class="form-group"><label>Description *</label><textarea name="description" rows="3" placeholder="Describe what you'll teach..." style="resize:vertical" required></textarea></div>
+      <div class="form-group"><label>Location</label><input type="text" name="location" placeholder="Online, Cairo..."></div>
+      <div class="form-group"><label>Want in Return (optional)</label><input type="text" name="wants" placeholder="Python, English, Photography..."></div>
+      <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top:.5rem"><i class="fa-solid fa-plus"></i> Post Skill</button>
+    </form>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script>
+  document.getElementById('addModal').addEventListener('click', e => { if (e.target===e.currentTarget) closeAddModal(); });
+
+  // Filter static cards
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      document.querySelectorAll('#skillsGrid .skill-listing').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+      });
+    });
+  });
+
+  // Search static cards
+  document.getElementById('searchInput').addEventListener('input', function() {
+    const q = this.value.toLowerCase();
+    let visible = 0;
+    document.querySelectorAll('#skillsGrid .skill-listing').forEach(card => {
+      const match = !q || card.innerText.toLowerCase().includes(q);
+      card.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+    document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+  });
+
+  // Swap buttons
+  document.querySelectorAll('[data-swap]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const user = typeof Auth !== 'undefined' && Auth.getUser();
+      if (!user) { showToast('⚠️ Please log in first'); setTimeout(() => location.href = 'login.html', 1400); return; }
+      showToast('✅ Swap request sent!');
+    });
+  });
+</script>
+</body>
+</html>
